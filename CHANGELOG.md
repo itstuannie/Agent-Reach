@@ -6,14 +6,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-## [Unreleased]
+## [1.6.3.1] - 2026-12-31
+
+Fork release (itstuannie/Agent-Reach), built on upstream 1.6.3.
 
 中文：
 
+- 这是带 Pinterest 的分支版本；`agent-reach update` 现在只从本分支的发布更新，不会再装回没有 Pinterest 的原版。
 - 新增 Pinterest，不用登录：可以搜图，打开图片、画板和个人主页，并把图片保存到电脑上。
 
 English:
 
+- This is the fork build with Pinterest; `agent-reach update` now updates only from this fork's releases, so it never reinstalls the original version without Pinterest.
 - Pinterest is now supported with no login: search pins, open pins, boards and profiles, and save their images.
 
 中文（技术细节）：

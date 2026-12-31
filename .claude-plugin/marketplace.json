@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Read-only research skill and plugin marketplace for Agent Reach.",
-    "version": "1.6.3"
+    "version": "1.6.3.1"
   },
   "plugins": [
     {

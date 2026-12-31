@@ -336,6 +336,30 @@ def test_upgrade_reinstalls_the_release_with_uv():
     assert cmd[:4] == ["uv", "tool", "install", "--force"] and cmd[-1].endswith("/v2.0.1.zip")
 
 
+def test_updates_come_from_the_fork_never_from_upstream(monkeypatch):
+    """Upstream releases have no Pinterest channel; installing one would silently remove it."""
+    import io
+    import urllib.request
+
+    asked = []
+
+    def fake_urlopen(req, timeout=None):
+        asked.append(req.full_url)
+        return io.BytesIO(json.dumps({"tag_name": "v1.6.3.1", "body": "notes"}).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    assert update_notice.fetch_latest() == {"latest": "1.6.3.1", "notes": "notes"}
+    assert asked == ["https://api.github.com/repos/itstuannie/Agent-Reach/releases/latest"]
+    assert manage.upgrade_command("1.6.3.1")[-1] == (
+        "https://github.com/itstuannie/Agent-Reach/archive/refs/tags/v1.6.3.1.zip")
+
+
+def test_fork_versions_sort_after_their_upstream_base_and_before_the_next_upstream():
+    order = [update_notice.version_tuple(v) for v in ("1.6.3", "1.6.3.1", "1.6.3.2", "1.6.4", "1.6.4.1")]
+    assert order == sorted(order) and len(set(order)) == len(order)
+    assert update_notice.version_tuple(manage.__version__) > update_notice.version_tuple("1.6.3")
+
+
 def test_update_from_a_non_uv_install_moves_itself_to_uv(env, monkeypatch, tmp_path):
     monkeypatch.setattr(manage, "update_check", lambda: {"current": "2.0.0", "latest": "2.0.1",
                                                          "update_available": True})

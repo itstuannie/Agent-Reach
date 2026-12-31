@@ -17,7 +17,10 @@ from agent_reach.utils.paths import (
 
 from . import state
 
-REPO = "Panniantong/Agent-Reach"
+# The fork's own releases: upstream releases do not carry the Pinterest channel, so
+# `update` must never install them. Fork versions add a fourth number to the upstream
+# version they are built on (1.6.3 -> 1.6.3.1).
+REPO = "itstuannie/Agent-Reach"
 FETCH_TIMEOUT = 10.0
 NOTES_MAX = 2000
 
