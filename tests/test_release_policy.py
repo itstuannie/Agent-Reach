@@ -1,6 +1,7 @@
 """Regression cases from the 63c272a audit; no real accounts or user processes."""
 import json
 import time
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -167,6 +168,46 @@ def test_gate_lets_only_listed_reasoned_waivers_through():
     assert not validate({**data, "waived": [waiver]}, required, "s")
     assert validate({**data, "waived": [{**waiver, "reason": " "}]}, required, "s")  # a reason is required
     assert validate({**data, "waived": [{**waiver, "action": "nope"}]}, required, "s")  # only real actions
+
+
+def _record_pinterest(monkeypatch, tmp_path, urls):
+    """Run the acceptance script for pinterest with a fake CLI; return its calls and record."""
+    from scripts import record_release_acceptance as script
+
+    calls = {}
+
+    def fake_run(args):
+        calls[args[1]] = args[2:]
+        if "--out" in args:
+            assert Path(args[args.index("--out") + 1]).is_dir()
+        url = urls.get(args[1], "https://www.pinterest.com/pinterest/")
+        return {"ok": True, "backend": "pinterest-web", "items": [{"url": url}] if url else []}
+
+    out = tmp_path / "acceptance.json"
+    monkeypatch.setattr(script, "_run", fake_run)
+    monkeypatch.setattr(script, "source_digest", lambda: "digest")
+    monkeypatch.setattr("sys.argv", ["record", "--only", "pinterest", "--out", str(out)])
+    script.main()
+    return calls, json.loads(out.read_text("utf-8"))
+
+
+def test_acceptance_run_feeds_pinterest_actions_from_openable_links(monkeypatch, tmp_path):
+    board, pin = "https://www.pinterest.com/pinterest/ideas/", "https://www.pinterest.com/pin/123/"
+    calls, record = _record_pinterest(monkeypatch, tmp_path, {
+        "boards": board, "pins": pin, "search": "https://i.pinimg.com/originals/a.jpg"})
+    assert calls["board"][0] == board
+    assert calls["related"][0] == calls["download"][0] == pin
+    folder = Path(calls["download"][calls["download"].index("--out") + 1])
+    assert not folder.exists()  # temporary, removed after the run
+    assert not record["pending"] and all(row["passed"] for row in record["results"])
+    assert len(record["results"]) == 8
+
+
+def test_acceptance_run_leaves_actions_without_a_source_result_pending(monkeypatch, tmp_path):
+    calls, record = _record_pinterest(monkeypatch, tmp_path, {"pins": None})
+    assert not {"related", "download"} & set(calls)
+    reasons = {p["action"]: p["reason"] for p in record["pending"]}
+    assert reasons == {"pins": "EMPTY", "related": "no pins result to read", "download": "no pins result to read"}
 
 
 

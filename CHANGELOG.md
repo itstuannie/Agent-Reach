@@ -6,6 +6,30 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [Unreleased]
+
+中文：
+
+- 新增 Pinterest，不用登录：可以搜图，打开图片、画板和个人主页，并把图片保存到电脑上。
+
+English:
+
+- Pinterest is now supported with no login: search pins, open pins, boards and profiles, and save their images.
+
+中文（技术细节）：
+- Pinterest：新增默认渠道 `pinterest`，动作为 `search`/`read`/`board`/`user`/`pins`/`boards`/`related`/`download`，后端 `pinterest-web`，仅用 Python 标准库匿名访问 Pinterest 网页自用的公开接口（非官方接口，可能变动）。
+- 限制：匿名的搜索、画板和相关推荐列表返回的 Pin ID 不透明，不能再用 `read` 或 `related` 打开；列表结果本身已含图片链接。
+- 下载安全：`download` 只从 `pinimg.com` 取图，限制单个文件大小，原子写入，默认存到 `~/.agent-reach/downloads/pinterest/`。
+- 请求节奏：对 Pinterest 数据接口的请求至少间隔 1 秒；返回限流错误后，整个渠道会暂停一段时间。
+
+English (technical):
+- Pinterest: new default channel `pinterest` with actions `search`/`read`/`board`/`user`/`pins`/`boards`/`related`/`download` and backend `pinterest-web`; anonymous, Python standard library only, using the public endpoints Pinterest's own web pages call (unofficial, may change).
+- Limitation: anonymous search, board, and related listings return opaque pin ids that `read` and `related` cannot open; the listing results already contain the image URLs.
+- Download safety: `download` fetches only from `pinimg.com`, caps each file's size, writes atomically, and saves to `~/.agent-reach/downloads/pinterest/` by default.
+- Pacing: requests to Pinterest's data endpoints start at least 1 second apart; a rate-limit error pauses the whole channel for a while.
+
+---
+
 ## [1.6.3] - 2026-12-22
 
 中文：

@@ -78,6 +78,7 @@ Most AI assistants already include web search, yet they still hit a wall on:
 
 - **Community threads & login-gated pages**: full Reddit discussions and comments, X posts and profiles, job descriptions, and other pages behind a login wall.
 - **What's inside video & audio**: YouTube and Bilibili transcripts, plus speech-to-text for YouTube videos and podcasts.
+- **Images & visual inspiration**: Pinterest pins and boards, with image URLs in the results and the option to download the pictures.
 - **Clean structured context**: GitHub repos, issues and PR discussions, forum threads with replies, and live market quotes — already cleaned up.
 - **Chinese platforms (cross-language bonus)**: XiaoHongShu (RedNote), Bilibili, V2EX, and Xueqiu, where general web search barely scratches the surface.
 
@@ -95,7 +96,7 @@ Once connected, you don't need to remember any commands — just ask your AI in 
 |---|---|---|
 | **Best for** | Local agents; you don't mind signing in with your own accounts | Zero local setup, no secondary accounts, or web/mobile/cloud agents |
 | **Where it runs** | On your own computer | Hosted and operated by the Agent Reach team |
-| **Platforms** | 14 channels (see table below) | Covers mainstream platforms plus TikTok, Douyin, WeChat Official Accounts & Channels, and 60+ sources ([full list](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)) |
+| **Platforms** | 15 channels (see table below) | Covers mainstream platforms plus TikTok, Douyin, WeChat Official Accounts & Channels, and 60+ sources ([full list](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)) |
 | **Accounts & privacy** | Read-only; logins stay on your machine, never uploaded, password managers never touched | **Never touches any of your platform accounts** |
 | **Pricing** | Free forever (MIT open source) | Pay-as-you-go, no subscription; credits never expire, charged only on successful calls — empty results, errors, and 24-hour cache hits are free ([billing & pricing](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#billing)) |
 
@@ -139,6 +140,7 @@ This table reflects the current open-source release.
 | youtube | default | video info, search, subtitles, speech-to-text | nothing; speech-to-text needs a Groq or OpenAI key |
 | web | default | web search, page reading (fallback) | nothing |
 | v2ex | default | V2EX (Chinese tech forum) — hot topics, nodes, topics with replies, users | nothing |
+| pinterest | default | search pins with image URLs, read pins/boards/profiles, a user's pins and boards, related pins, download images | nothing |
 | bilibili | default | Bilibili (Chinese video platform) — search, video info, trending, subtitles | nothing; subtitles need a login (QR scan) |
 | reddit | optional | search posts, read text/comments, browse a subreddit | login |
 | linkedin | optional | search jobs, read job details | public jobs need nothing; in-site search needs a login |
@@ -172,7 +174,7 @@ The agent does the rest. Along the way you may be asked to:
 
 - **Let it run commands**: if the agent says it can't run commands, turn on command execution in its settings.
 - **Allow installing uv**: uv is a small tool that installs command-line programs; no admin password needed. The agent installs it first if it's missing and tells you.
-- **Pick optional channels**: afterwards the agent tells you what works now (web, YouTube, GitHub, V2EX, Bilibili) and what else you can add. Pick now, or later just say "add XiaoHongShu (RedNote)" and your agent sets it up for you.
+- **Pick optional channels**: afterwards the agent tells you what works now (web, YouTube, GitHub, V2EX, Pinterest, Bilibili) and what else you can add. Pick now, or later just say "add XiaoHongShu (RedNote)" and your agent sets it up for you.
 
 About logins: some platforms reuse the logins already on your computer. Want a specific account instead, such as a secondary one? Just tell your agent. The agent never logs in for you and never asks for your password.
 
@@ -204,6 +206,8 @@ When something goes wrong, your agent tells you which platform, why, and what to
 agent-reach channels                          # which channels exist and what each can do
 agent-reach youtube search "LLM agents"       # agent-reach <channel> <action> [args]
 agent-reach read https://www.v2ex.com/t/123   # picks the channel from the link
+agent-reach pinterest search "mid century living room" --limit 10  # pins with image URLs
+agent-reach pinterest download https://www.pinterest.com/pin/<id>/ --out ./pins  # save a pin's images
 ```
 
 </details>

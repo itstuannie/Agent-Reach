@@ -4,7 +4,7 @@ description: >
   Read-only access to platform content: search, read posts, view comments, fetch subtitles, stock quotes and jobs.
   Use when the user mentions or pastes a link from Xiaohongshu, Bilibili, Twitter/X, Reddit,
   YouTube (subtitles, transcripts), GitHub, V2EX, Xueqiu/stock quotes, LinkedIn/Boss Zhipin jobs,
-  Instagram, Facebook or Xiaoyuzhou podcasts; or says "search / look up / read this link" and your built-in
+  Instagram, Facebook, Pinterest (find and save images) or Xiaoyuzhou podcasts; or says "search / look up / read this link" and your built-in
   web search or fetch is unavailable, fails, or misses the body;
   or wants to install, add/remove a platform, log in/out, check status, update or uninstall Agent Reach.
   Does not: post, comment, like, message or any other write; never logs in for the user or asks for passwords.
@@ -63,6 +63,7 @@ The first time a site is used, if the user's Chrome is connected to the OpenCLI 
 ## Platform notes
 
 - Xiaohongshu read returns text descriptions only; never claim to understand the images or video.
+- For images or visual references (moodboards, design inspiration, product looks), image URLs or saved image files, use `pinterest`: image URLs are in `raw.image` / `raw.images`; `download` saves files and returns their paths.
 - When a Boss Zhipin search result has `salary_encoded=true`, never guess the salary digits; read the job link for the readable salary in the detail.
 - What each platform offers publicly and what Reach adds is in [Capability scope](references/capabilities.md): read it when the user asks "what can it get / is it complete" or you need to judge completeness.
 

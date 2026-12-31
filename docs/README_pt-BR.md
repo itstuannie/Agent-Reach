@@ -78,6 +78,7 @@ Quando você pede um resumo de um vídeo do YouTube, o título e a descrição n
 
 - **Redes sociais e vagas de emprego.** Leia os comentários de um post no Reddit, consulte perfis e publicações no X ou confira os requisitos de uma vaga. Algumas páginas exigem login.
 - **Vídeos e podcasts.** Consulte legendas do YouTube e do Bilibili ou transcreva o áudio de vídeos do YouTube e episódios do Xiaoyuzhou.
+- **Imagens e inspiração visual.** Busque pins no Pinterest, explore pastas e baixe as imagens.
 - **Dados estruturados.** Consulte repositórios, comentários em issues e pull requests no GitHub, respostas em fóruns e cotações em tempo real.
 - **Plataformas chinesas.** Pesquise diretamente no Xiaohongshu (RedNote), no Bilibili, no V2EX e no Xueqiu. Muitos desses posts são difíceis de encontrar nos buscadores.
 
@@ -95,7 +96,7 @@ Depois de configurar o Agent Reach, fale com o assistente como de costume.
 |---|---|---|
 | **Quando usar** | Você usa um agente local e pode entrar nas plataformas que exigem login | Seu agente aceita MCP remoto e você prefere não instalar nada nem manter contas em várias plataformas |
 | **Onde roda** | No seu computador | Nos servidores administrados pela equipe do Agent Reach |
-| **Cobertura** | 14 canais, contando os opcionais e os experimentais | Mais de 60 fontes, entre elas TikTok, Douyin, contas oficiais do WeChat e WeChat Channels ([lista completa](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)) |
+| **Cobertura** | 15 canais, contando os opcionais e os experimentais | Mais de 60 fontes, entre elas TikTok, Douyin, contas oficiais do WeChat e WeChat Channels ([lista completa](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)) |
 | **Privacidade** | Somente leitura. As sessões ficam no seu computador. O Agent Reach não acessa seu gerenciador de senhas | **Você não precisa usar suas contas nas plataformas consultadas** |
 | **Preço** | Software gratuito sob a licença MIT. Serviços de transcrição podem cobrar pelo uso da API | Pagamento por uso, sem assinatura. O saldo não expira. Só há cobrança por consultas bem-sucedidas que retornam dados. Para redes sociais e vídeos, reutilizar o conteúdo em cache das últimas 24 horas é grátis se você não solicitar uma nova coleta ([preços e cobrança](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#billing)) |
 
@@ -135,7 +136,7 @@ Depois, faça uma única verificação gratuita da conexão da minha conta. Não
 
 ## Canais da versão de código aberto
 
-A instalação já ativa cinco canais. Você pode adicionar os demais quando precisar.
+A instalação já ativa seis canais. Você pode adicionar os demais quando precisar.
 
 | Canal | Tipo | O que faz | Requisitos |
 |---|---|---|---|
@@ -143,6 +144,7 @@ A instalação já ativa cinco canais. Você pode adicionar os demais quando pre
 | youtube | Padrão | Busca vídeos, consulta os detalhes, lê legendas e transcreve o áudio | Apenas a transcrição do áudio exige chave de API da Groq ou da OpenAI |
 | web | Padrão | Faz buscas e lê páginas da web quando outras ferramentas falham | Nenhum |
 | v2ex | Padrão | Mostra os tópicos em alta, as seções, as respostas e os perfis de usuários do V2EX, um fórum chinês de tecnologia | Nenhum |
+| pinterest | Padrão | Busca pins com as URLs das imagens, lê pins, pastas e perfis, mostra os pins e as pastas de um usuário e pins relacionados e baixa imagens | Nenhum |
 | bilibili | Padrão | Busca vídeos no Bilibili, mostra os detalhes e os vídeos em alta e lê as legendas da primeira parte, quando disponíveis | Para ler as legendas, pode ser preciso fazer login por QR Code |
 | reddit | Opcional | Busca e lê posts, mostra os comentários em destaque e lista as novidades de um subreddit | Parte do conteúdo é pública. Algumas consultas exigem login |
 | linkedin | Opcional | Busca vagas e mostra a descrição de cada uma | Vagas públicas dispensam login. A busca interna exige login |
@@ -177,7 +179,7 @@ Em algumas etapas, ele pode precisar da sua ajuda.
 
 - **Execução de comandos.** Se o agente não conseguir executar comandos, ative essa opção nas configurações dele.
 - **Instalação do uv.** O uv instala ferramentas de linha de comando sem pedir senha de administrador. Se o uv ainda não estiver no computador, o agente avisa e faz a instalação primeiro.
-- **Canais opcionais.** Ao terminar, o agente mostra quais canais estão prontos para uso (web, YouTube, GitHub, V2EX e Bilibili). Você pode incluir outros na hora ou pedir depois “Adicione o Xiaohongshu”.
+- **Canais opcionais.** Ao terminar, o agente mostra quais canais estão prontos para uso (web, YouTube, GitHub, V2EX, Pinterest e Bilibili). Você pode incluir outros na hora ou pedir depois “Adicione o Xiaohongshu”.
 
 Alguns canais conseguem usar uma sessão que já está aberta no seu computador. Se quiser usar outra conta, avise o agente. Se for preciso entrar de novo, você mesmo faz o login no navegador. O agente nunca pede sua senha.
 
@@ -209,6 +211,8 @@ Se algo der errado, o agente indica onde ocorreu o problema e o que fazer. Você
 agent-reach channels                          # canais disponíveis e funções de cada um
 agent-reach youtube search "LLM agents"       # agent-reach <channel> <action> [args]
 agent-reach read https://www.v2ex.com/t/123   # escolhe o canal a partir do link
+agent-reach pinterest search "mid century living room" --limit 10  # pins com as URLs das imagens
+agent-reach pinterest download https://www.pinterest.com/pin/<id>/ --out ./pins  # salva as imagens de um pin
 ```
 
 </details>

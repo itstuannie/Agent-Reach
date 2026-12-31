@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "agent-reach",
-      "description": "Read-only CLI and MCP toolset for AI agents to read YouTube transcripts, Reddit threads, GitHub issues, X/Twitter posts, podcasts, and web pages.",
+      "description": "Read-only CLI and MCP toolset for AI agents to read YouTube transcripts, Reddit threads, GitHub issues, X/Twitter posts, Pinterest pins, podcasts, and web pages.",
       "source": "./",
       "author": {
         "name": "Neo Reid",

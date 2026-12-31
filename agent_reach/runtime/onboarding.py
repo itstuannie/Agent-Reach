@@ -17,6 +17,7 @@ _PUBLIC_ACCESS = {
     'bilibili': '公开搜索、简介、统计可先读；部分公开接口可取评论及回复关系。',
     'xiaoyuzhou': '播客转录需要 Groq Key；安装不要求登录。',
     'v2ex': '公开主题正文和部分回复可先读；完整性、分页需要单独核对。',
+    'pinterest': '公开搜索、Pin、画板和主页可免登录读取，结果自带图片链接；接口非官方，可能变化。',
     'reddit': '公开搜索、正文和部分评论可先读；部分公开 JSON 样本可含评论及 parent_id。',
     'twitter': '公开搜索摘要、部分单帖全文可先尝试；公开嵌入不提供评论流。',
     'xiaohongshu': '公开发现页可能提供笔记 ID 和作者；不据此认定正文、评论可读。',
@@ -40,6 +41,8 @@ _CAPABILITY_LIMITS = {
     'linkedin': ['当前仅声明职位搜索和 JD 读取，不承诺联系人或动态抓取。'],
     'boss': ['当前仅声明职位搜索和 JD 读取；登录不保证平台始终允许访问。'],
     'v2ex': ['回复是否完整须核对分页与实际返回数量。'],
+    'pinterest': ['search/board/related 返回的 Pin ID 是匿名编号，不能再用 read/related 打开；图片链接已随结果返回。',
+                  '不提供评论、首页推荐、保存 Pin 或视频文件下载。'],
 }
 
 
@@ -50,6 +53,7 @@ _QUICK_ACCESS = {
     'youtube': ('✅ 找视频、读简介、读字幕', '—'),
     'bilibili': ('✅ 找视频、读简介', '❌ 读字幕'),
     'v2ex': ('✅ 读帖子、看回复', '—'),
+    'pinterest': ('✅ 搜图片、看画板和主页、存图片', '—'),
     'web': ('✅ 搜资料、读网页', '—'),
     'reddit': ('✅ 搜帖子、读正文、看评论', '—'),
     'twitter': ('✅ 搜摘要、试读原文', '❌ 搜推文、看动态、看回复'),
@@ -66,7 +70,7 @@ _DISPLAY_NAMES = {
     'github': 'GitHub', 'youtube': 'YouTube', 'bilibili': 'B站', 'v2ex': 'V2EX',
     'web': '网页', 'reddit': 'Reddit', 'twitter': 'X / Twitter', 'facebook': 'Facebook',
     'instagram': 'Instagram', 'xiaohongshu': '小红书', 'linkedin': 'LinkedIn',
-    'boss': 'BOSS直聘', 'xueqiu': '雪球',
+    'boss': 'BOSS直聘', 'xueqiu': '雪球', 'pinterest': 'Pinterest',
 }
 
 _STATUS_LABELS = {

@@ -17,6 +17,7 @@ import os
 import platform
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -28,7 +29,8 @@ from check_release_acceptance import source_digest  # noqa: E402
 
 DEFAULT_OUT = ROOT / ".github" / "release-acceptance.json"
 
-#: Actions without a fixed live_test take their target from an earlier result in the same run.
+#: Actions without a fixed live_test: (source action, param its first result URL fills, fixed params).
+#: Actions fed by a source run after the other actions of their channel.
 FROM_SEARCH = {
     ("twitter", "tweets"): ("profile", None, {"username": "OpenAI", "limit": 2}),
     ("twitter", "thread"): ("search", "target", None),
@@ -38,6 +40,10 @@ FROM_SEARCH = {
     ("xiaohongshu", "comments"): ("search", "target", None),
     ("linkedin", "read"): ("jobs", "target", None),
     ("boss", "read"): ("search", "target", None),
+    ("pinterest", "board"): ("boards", "target", {"limit": 3}),
+    # `pins` gives numeric pin links; anonymous search ids cannot be opened again.
+    ("pinterest", "related"): ("pins", "target", {"limit": 3}),
+    ("pinterest", "download"): ("pins", "target", {"limit": 1}),
 }
 
 
@@ -92,22 +98,25 @@ def main() -> int:
             print(f"{ch.name}: not added, skipped")
             continue
         first_url = {}
-        for action in ch.actions:
+        for action in sorted(ch.actions, key=lambda a: (ch.name, a.name) in FROM_SEARCH):
             params = dict(action.live_test or {})
             if not action.live_test:
                 source, key, fixed = FROM_SEARCH.get((ch.name, action.name), (None, None, None))
                 if (ch.name, action.name) == ("xiaoyuzhou", "transcribe"):
                     fixed = {"target": ns.episode} if ns.episode else None
-                if fixed:
+                if key and first_url.get(source):
+                    params = {**(fixed or {}), key: first_url[source]}
+                elif fixed and not key:
                     params = dict(fixed)
-                elif source and first_url.get(source):
-                    params = {key: first_url[source]}
                 else:
                     reason = "needs --episode" if ch.name == "xiaoyuzhou" else f"no {source} result to read"
                     pending.append({"channel": ch.name, "action": action.name, "reason": reason})
                     print(f"{ch.name}/{action.name}: skipped ({reason})")
                     continue
-            result = _run(_argv(ch, action, params))
+            with tempfile.TemporaryDirectory(prefix="agent-reach-acceptance-") as scratch:
+                if any(p.name == "out" for p in action.params):  # saved files must not stay on this machine
+                    params["out"] = str(Path(scratch).resolve())
+                result = _run(_argv(ch, action, params))
             items = result.get("items") or []
             if items and items[0].get("url"):
                 first_url[action.name] = items[0]["url"]

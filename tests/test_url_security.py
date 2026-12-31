@@ -7,6 +7,7 @@ from agent_reach.channels.facebook import FacebookChannel
 from agent_reach.channels.github import GitHubChannel
 from agent_reach.channels.instagram import InstagramChannel
 from agent_reach.channels.linkedin import LinkedInChannel
+from agent_reach.channels.pinterest import PinterestChannel
 from agent_reach.channels.reddit import RedditChannel
 from agent_reach.channels.twitter import TwitterChannel
 from agent_reach.channels.v2ex import V2EXChannel
@@ -96,6 +97,11 @@ def test_credential_channels_reject_lookalikes_and_userinfo(channel, malicious_u
             "https://www.instagram.com/example",
             "https://instagram.com:443/example",
         ),
+        (
+            PinterestChannel(),
+            "https://www.pinterest.com/pin/1/",
+            "https://pinterest.com:443/pin/1/",
+        ),
     ],
 )
 def test_fixed_domain_channels_accept_subdomains_and_explicit_ports(
@@ -116,6 +122,7 @@ def test_fixed_domain_channels_accept_subdomains_and_explicit_ports(
         (XiaoyuzhouChannel(), "xiaoyuzhoufm.com"),
         (FacebookChannel(), "facebook.com"),
         (InstagramChannel(), "instagram.com"),
+        (PinterestChannel(), "pinterest.com"),
     ],
 )
 def test_fixed_domain_channels_reject_suffix_lookalikes_and_userinfo(

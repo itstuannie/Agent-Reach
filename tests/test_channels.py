@@ -4,6 +4,7 @@
 from agent_reach.channels import get_all_channels, get_channel
 from agent_reach.channels.facebook import FacebookChannel
 from agent_reach.channels.instagram import InstagramChannel
+from agent_reach.channels.pinterest import PinterestChannel
 from agent_reach.channels.v2ex import V2EXChannel
 from agent_reach.channels.xueqiu import XueqiuChannel
 
@@ -26,6 +27,8 @@ class TestChannelRegistry:
         assert "facebook" in names
         assert "instagram" in names
         assert "v2ex" in names
+        assert "pinterest" in names
+        assert names[-1] == "web", "the catch-all web channel must stay last"
 
 
 
@@ -45,6 +48,15 @@ class TestOpenCLISiteChannels:
         assert ch.can_handle("https://instagr.am/p/abc123/")
         assert not ch.can_handle("https://facebook.com/openai")
 
+
+
+class TestPinterestChannel:
+    def test_can_handle_pinterest_urls(self):
+        ch = PinterestChannel()
+        assert ch.can_handle("https://www.pinterest.com/pin/1/")
+        assert ch.can_handle("https://pinterest.com/user/board/")
+        assert ch.can_handle("https://pin.it/abc123")
+        assert not ch.can_handle("https://example.com/pin/1/")
 
 
 class TestV2EXChannel:

@@ -80,6 +80,7 @@
 - **영상 자막과 녹취록** — YouTube와 Bilibili의 자막, YouTube 영상과 샤오위저우(Xiaoyuzhou) 팟캐스트의 음성을 글로 옮긴 내용
 - **항목별로 정리된 데이터** — GitHub 저장소와 이슈·PR의 논의 내용, 포럼의 글과 답글, 실시간 주가
 - **중국어권 커뮤니티** — 일반 웹 검색으로는 일부만 보이는 샤오홍슈(RedNote), Bilibili, V2EX, 쉐추(Xueqiu)의 글과 영상
+- **이미지와 시각적 영감** — Pinterest에서 찾은 이미지와 URL, 필요하면 파일로 다운로드
 
 명령어를 외울 필요 없이 평소처럼 AI에게 부탁해 보세요.
 
@@ -95,7 +96,7 @@
 |---|---|---|
 | **추천 환경** | 내 컴퓨터에서 명령을 실행할 수 있고, 필요한 사이트에 직접 로그인할 수 있을 때 | 별도 설치나 부계정 관리 없이 웹·모바일·클라우드에서 원격 MCP를 지원하는 에이전트를 쓸 때 |
 | **실행 환경** | 내 컴퓨터 | Agent Reach 팀이 운영하는 서버 |
-| **지원 범위** | 아래 표의 14개 채널 | TikTok, 더우인, 위챗 공식 계정과 채널 등 60개 이상의 데이터 소스([전체 목록](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)) |
+| **지원 범위** | 아래 표의 15개 채널 | TikTok, 더우인, 위챗 공식 계정과 채널 등 60개 이상의 데이터 소스([전체 목록](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)) |
 | **계정과 개인정보** | 읽기 전용입니다. 로그인 세션은 내 컴퓨터에만 저장하며 외부에 업로드하지 않습니다. 비밀번호 관리자에 접근하지 않습니다. | **각 플랫폼의 개인 계정에 접근하지 않습니다.** |
 | **요금** | MIT 라이선스로 무료입니다. 외부 서비스의 API 키를 쓰는 기능은 해당 서비스에서 별도 요금을 청구할 수 있습니다. | 구독료 없이 사용한 만큼 결제하며 충전 잔액은 만료되지 않습니다. 호출에 성공한 경우에만 과금하며, 결과가 없거나 오류가 나면 무료입니다. 소셜 미디어 콘텐츠와 영상은 24시간 이내에 강제 새로고침 없이 캐시된 결과를 다시 쓸 때 무료입니다. [요금 안내](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#billing) |
 
@@ -142,6 +143,7 @@ Agent Reach에서는 각 플랫폼에 연결하는 기능을 ‘채널’이라�
 | youtube | 기본 | 영상 검색, 상세 정보와 자막 가져오기, 음성을 텍스트로 변환 | 음성을 텍스트로 변환할 때만 Groq 또는 OpenAI API 키 필요 |
 | web | 기본 | 에이전트의 기본 검색이나 읽기 도구가 실패할 때 웹 검색 및 페이지 읽기 | 없음 |
 | v2ex | 기본 | 중국 기술 포럼 V2EX의 인기 글, 노드, 게시글과 답글, 사용자 정보 조회 | 없음 |
+| pinterest | 기본 | 핀 검색(이미지 URL 포함), 핀·보드·프로필 읽기, 사용자의 핀과 보드 목록 조회, 관련 핀 확인, 이미지 다운로드 | 없음 |
 | bilibili | 기본 | 영상 검색, 상세 정보와 인기 영상 조회, 첫 번째 파트에 자막이 있으면 자막 가져오기 | 자막을 가져올 때 QR 코드로 로그인해야 할 수 있음 |
 | reddit | 선택 | 게시글 검색, 본문과 상위 댓글 읽기, 서브레딧의 최신 글 조회 | 일부 공개 글은 로그인 없이 볼 수 있음. 기능에 따라 로그인 필요 |
 | linkedin | 선택 | 채용 공고 검색 및 상세 정보 조회 | 공개 공고는 로그인 없이 열람 가능. 사이트 내 검색은 로그인 필요 |
@@ -176,7 +178,7 @@ https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md
 
 - **명령 실행 권한** — 에이전트가 터미널 명령을 실행할 수 없다고 하면 설정에서 명령 실행을 허용하세요.
 - **uv 설치** — uv는 명령줄 프로그램을 설치하는 도구입니다. 관리자 비밀번호가 필요하지 않습니다. uv가 없으면 에이전트가 먼저 알리고 설치합니다.
-- **채널 선택** — 설치가 끝나면 에이전트가 기본 채널(웹, YouTube, GitHub, V2EX, Bilibili)과 추가로 쓸 수 있는 채널을 알려 줍니다. 그때 골라도 되고, 나중에 “샤오홍슈도 추가해 줘”라고 해도 됩니다.
+- **채널 선택** — 설치가 끝나면 에이전트가 기본 채널(웹, YouTube, GitHub, V2EX, Pinterest, Bilibili)과 추가로 쓸 수 있는 채널을 알려 줍니다. 그때 골라도 되고, 나중에 “샤오홍슈도 추가해 줘”라고 해도 됩니다.
 
 Chrome에 OpenCLI 확장 프로그램이 연결돼 있고 해당 사이트에 로그인한 상태라면, 일부 채널은 기존 세션을 그대로 쓸 수 있습니다. 다른 계정을 쓰려면 에이전트에 계정 전환을 요청하세요. 로그인이 필요할 때는 전용 창에서 직접 로그인합니다. 에이전트가 대신 로그인하거나 비밀번호를 묻지 않습니다.
 
@@ -208,6 +210,8 @@ Agent Reach는 채널별 도구와 설정, 로그인 세션을 내 컴퓨터의 
 agent-reach channels                          # 채널 목록과 각 채널의 기능 확인
 agent-reach youtube search "LLM agents"       # agent-reach <channel> <action> [args]
 agent-reach read https://www.v2ex.com/t/123   # 링크에 맞는 채널 자동 선택
+agent-reach pinterest search "mid century living room" --limit 10                  # 핀 검색(이미지 URL 포함)
+agent-reach pinterest download https://www.pinterest.com/pin/<id>/ --out ./pins    # 이미지를 지정한 폴더에 저장
 ```
 
 </details>

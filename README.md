@@ -80,6 +80,7 @@
 - **视频和播客里的干货**：B站和 YouTube 字幕，以及 YouTube 视频、小宇宙播客语音转文字。
 - **中文社区和垂直站点**：小红书、B站、V2EX、雪球，通用搜索通常只能搜到几行碎片。
 - **干净的结构化信息**：雪球行情、V2EX 帖子与完整回复、GitHub 仓库和 Issue 讨论。
+- **图片和视觉灵感**：在 Pinterest 上按关键词找图，拿到图片链接，也可以直接下载。
 
 接上 Agent Reach 之后，你不用记任何命令，直接用大白话问 AI：
 
@@ -95,7 +96,7 @@
 |---|---|---|
 | **适合谁** | 用本机 Agent、不介意自己登录平台账号 | 想免安装、免维护小号，或用网页/手机/云端 Agent |
 | **怎么跑** | 装在你自己电脑上 | 由 Agent Reach 作者团队托管运行 |
-| **平台覆盖** | 14 个渠道（见下表） | 包含主流平台，另支持抖音、TikTok、微信公众号/视频号等 60+ 数据源（[完整清单](https://agent-reach.ai/zh/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)） |
+| **平台覆盖** | 15 个渠道（见下表） | 包含主流平台，另支持抖音、TikTok、微信公众号/视频号等 60+ 数据源（[完整清单](https://agent-reach.ai/zh/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)） |
 | **账号与隐私** | 只读不发帖；登录态只留本机，不上传、不读密码库 | **完全不碰你的任何平台账号** |
 | **费用** | 完全免费（MIT 开源） | 按量计费、无订阅，按需充值且余额长期有效；只在调用成功时扣费，空结果、报错及 24 小时缓存复用均免费（[计费说明](https://agent-reach.ai/zh/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#billing)） |
 
@@ -137,6 +138,7 @@
 |---|---|---|---|
 | bilibili | 默认 | 搜索、视频信息、热门、字幕 | 无；字幕需要登录（扫码） |
 | v2ex | 默认 | 热门、节点、帖子和回复、用户 | 无 |
+| pinterest | 默认 | 搜 Pin（带图片链接）、读 Pin/图板/用户主页、用户的 Pin 和图板、相关 Pin、下载图片 | 无 |
 | github | 默认 | 搜仓库、读仓库/README、读 issue 和 PR（含评论） | 无 |
 | youtube | 默认 | 视频信息、搜索、字幕、语音转文字 | 无；转文字需要 Groq 或 OpenAI Key |
 | web | 默认 | 网页搜索、网页阅读（保底） | 无 |
@@ -172,7 +174,7 @@
 
 - **允许它执行命令**：如果 Agent 说自己不能运行命令，去它的设置里打开"允许执行命令"。
 - **装 uv**：uv 是一个安装命令行程序的小工具，不需要管理员密码。电脑上没有的话 Agent 会先装它，会跟你说一声。
-- **要不要加可选渠道**：装完后 Agent 会告诉你哪些已经能用（B站、V2EX、GitHub、YouTube、网页），以及还能加哪些。你选了再加，也可以以后随时说"帮我加上小红书"，它就会自动装好。
+- **要不要加可选渠道**：装完后 Agent 会告诉你哪些已经能用（B站、V2EX、Pinterest、GitHub、YouTube、网页），以及还能加哪些。你选了再加，也可以以后随时说"帮我加上小红书"，它就会自动装好。
 
 关于登录：部分平台会直接复用你电脑上已有的登录。想换成某个特定账号（比如小号），跟 Agent 说一声就行。Agent 从不替你登录，也不会要你的密码。
 
@@ -204,6 +206,8 @@ Agent Reach 装的所有东西（各渠道的工具、登录、设置）都放�
 agent-reach channels                          # 有哪些渠道、每个渠道能做什么
 agent-reach bilibili search "大模型"           # agent-reach <渠道> <动作> [参数]
 agent-reach read https://www.v2ex.com/t/123   # 按链接自动选渠道
+agent-reach pinterest search "mid century living room" --limit 10                  # 搜图，结果自带图片链接
+agent-reach pinterest download https://www.pinterest.com/pin/<id>/ --out ./pins    # 把图片存到指定文件夹
 ```
 
 </details>
